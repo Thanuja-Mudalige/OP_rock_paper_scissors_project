@@ -1,4 +1,3 @@
-let computerChoice;
 let humanScore=0;
 let computerScore=0;
 
@@ -21,7 +20,10 @@ function getHumanChoice(){
     return humanChoice;
 }
 
-function playRound(humanChoice,computerChoice){
+function playRound(){
+let computerChoice=getComputerChoice();
+let humanChoice=getHumanChoice();
+
 if(humanChoice=='paper'&& computerChoice=='scissors'){
     console.log('You loose,Scissor beats paper.');
     computerScore++;
@@ -53,4 +55,22 @@ else{
 }
 
 }
+
+
+function playGame(){
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+    if(humanScore<computerScore)
+        console.log('Winner : Computer')
+    else
+        console.log('Winner : User')
+
+}
+
+
+
+playGame();
 
