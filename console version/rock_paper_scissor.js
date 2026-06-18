@@ -1,4 +1,6 @@
 let computerChoice;
+let humanScore=0;
+let computerScore=0;
 
 function getComputerChoice(){
  let ComputerNumber=(Math.random().toFixed(2))*100;
@@ -12,5 +14,43 @@ function getComputerChoice(){
  else{
     return 'scissors'
  }
+}
+
+function getHumanChoice(){
+    let humanChoice=prompt("What is your choice?").toLowerCase();
+    return humanChoice;
+}
+
+function playRound(humanChoice,computerChoice){
+if(humanChoice=='paper'&& computerChoice=='scissors'){
+    console.log('You loose,Scissor beats paper.');
+    computerScore++;
+}
+else if(humanChoice=='rock'&& computerChoice=='scissors'){
+    console.log('You Win,rock beats scissors.');
+    humanScore++;
+}
+else if(humanChoice=='paper'&& computerChoice=='rock'){
+    console.log('You Win,paper beats rock.');
+    humanScore++;
+}
+else if(humanChoice=='scissors'&& computerChoice=='rock'){
+    console.log('You Loose,rock beats Scissors.');
+    computerScore++;
+}
+
+else if(humanChoice=='scissors'&& computerChoice=='paper'){
+    console.log('You Win, Scissors beats paper.');
+    humanScore++;
+}
+else if(humanChoice=='rock'&& computerChoice=='paper'){
+    console.log('You Loose,Paper beats rock.');
+    computerScore++;
+}
+
+else{
+    console.log('It\'s a Tie');
+}
+
 }
 
